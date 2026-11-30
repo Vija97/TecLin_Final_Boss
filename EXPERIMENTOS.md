@@ -12,6 +12,10 @@ explican decisiones en el notebook final y la presentación.
 | 2026-11-25 | Vija97 | #32 | tfidf_ridgecv | `notebooks/32_vija97_mbti.ipynb` | 29.75 | 26.96 | 29.39 | 28.73 | 31.19 | **29.20** | TF-IDF palabras (1-2) + caracteres (char_wb 2-5), hasta 500 posts/usuario, RidgeCV (alpha con validación interna, sin trampa). Vocabulario ajustado solo con el train de cada fold. ~12 min sin GPU. |
 | 2026-11-25 | Vija97 | #32 | mbti_auto | `notebooks/32_vija97_mbti.ipynb` | 29.22 | 26.69 | 28.69 | 27.83 | 30.92 | **28.67** | `tfidf_ridgecv` + 4 letras del MBTI autoidentificado (+1/−1) e indicador. Tipo extraído del propio texto, sin etiquetas. −0,53, mejora en los 5 folds. |
 | 2026-11-25 | Vija97 | #32 | mbti_auto_menc | `notebooks/32_vija97_mbti.ipynb` | 29.14 | 26.59 | 28.17 | 27.39 | 30.79 | **28.41** | Como `mbti_auto` y, si no hay autoidentificación, el tipo más mencionado (≥ 3 menciones, umbral fijado de antemano). Cobertura 32 % train / 26 % test. **−0,79**, mejora en los 5 folds. |
+| 2026-11-30 | Vija97 | #36 | mbti_peso | `notebooks/36_vija97_mbti_peso.ipynb` | 29.12 | 26.61 | 28.16 | 27.38 | 30.80 | **28.41** | `mbti_auto_menc` con las 5 columnas MBTI multiplicadas por `c` ∈ {0,25…16}, elegido con leave-one-out dentro del train de cada fold. Ridge en forma de núcleo (= RidgeCV, dif. 7e-12). Vocabulario TF-IDF ajustado con el train de cada fold. **No mejora: el peso no importa.** |
+| 2026-11-30 | Vija97 | #36 | mbti_peso_sep | `notebooks/36_vija97_mbti_peso.ipynb` | 29.13 | 26.68 | 28.23 | 27.46 | 30.82 | **28.46** | Igual, con 10 columnas MBTI (autoidentificado / solo menciones). No mejora. |
+| 2026-11-30 | Vija97 | #36 | mbti_dospasos | `notebooks/36_vija97_mbti_peso.ipynb` | 29.07 | 26.56 | 28.19 | 27.22 | 30.75 | **28.36** | Paso 1 Ridge TF-IDF (fuera de muestra con KFold interno); paso 2 lineal con su predicción + 5 columnas MBTI. −0,06: ruido. Predicciones guardadas para #11. |
+| 2026-11-30 | Vija97 | #36 | mbti_dospasos_sep | `notebooks/36_vija97_mbti_peso.ipynb` | 29.11 | 26.60 | 28.21 | 27.29 | 30.81 | **28.40** | Dos pasos con 10 columnas MBTI. No mejora. |
 
 ## Envíos
 
