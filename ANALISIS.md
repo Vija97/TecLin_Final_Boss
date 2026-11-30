@@ -56,6 +56,7 @@ y pasan al notebook final. Cada sección enlaza al notebook donde están las cif
 
 - Comparar el error por tramos de volumen y medir el coste de limitar o muestrear posts por usuario.
 - Dejar en prioridad baja la mezcla con la media según volumen. La prueba exploratoria del #20 no mejoró TF-IDF. Para los usuarios sin posts, usar la media del train de cada fold como referencia al evaluar alternativas, sin dar por hecho que mejora el modelo.
+
 ## Relaciones entre el texto y los rasgos (#22)
 
 _Pendiente (Vija97)._
