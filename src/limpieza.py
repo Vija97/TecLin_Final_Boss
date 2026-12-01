@@ -6,7 +6,9 @@ Las reglas salen del análisis del texto (#21) y de las relaciones texto-rasgos 
     posts_limpios = limpiar_posts(cargar_posts(), reglas=("html", "vacios", "dedup"))
     textos = textos_por_usuario(max_posts=500, posts=posts_limpios)
 
-Ninguna regla borra las menciones MBTI (#22). No hay regla para quitar citas de otros usuarios:
+Menciones MBTI (#22): las reglas no tocan los tipos escritos como palabra ("I'm an INFJ"), pero `urls`
+sí borra los que van dentro de un enlace (p. ej. `reddit.com/r/INFJ/...` → `URL`). Por eso el tipo MBTI
+se extrae siempre del texto original, antes de limpiar. No hay regla para quitar citas de otros usuarios:
 el dataset no tiene saltos de línea, así que no se sabe dónde termina una cita (`&gt;...`).
 """
 

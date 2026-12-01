@@ -20,7 +20,11 @@ def _mas_frecuente(s: pd.Series) -> str:
 
 
 def extraer_tipos(posts: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
-    """(tipo autoidentificado, tipo más mencionado con ≥ MIN_MENCIONES), indexados por username."""
+    """(tipo autoidentificado, tipo más mencionado con ≥ MIN_MENCIONES), indexados por username.
+
+    Funciona con cualquier índice en `posts`: se renumera de 0 a n-1 para casar cada coincidencia con su autor por posición.
+    """
+    posts = posts.reset_index(drop=True)
     a = posts["body"].str.extract(AUTO)[0].dropna()
     tipo_auto = (pd.Series(a.str.upper().to_numpy(), index=posts["username"].to_numpy()[a.index])
                  .groupby(level=0).agg(_mas_frecuente))
