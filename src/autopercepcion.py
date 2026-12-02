@@ -17,6 +17,8 @@ Reglas (todo en minúsculas):
   - frases muy cortas o muy largas.
 - `negada` = la expresión va negada ("i'm not shy", "i never go out", "i rarely talk"). Las frases sobre otra persona
   ("my wife is shy") no entran porque exigimos sujeto "i"; si la frase cita a otro antes ("he said i'm …") se descarta.
+- Citas de Reddit (`&gt; texto`): se descarta la frase citada (la primera tras `&gt;`), porque es de otro usuario.
+- Los apóstrofos curvos (`’`) se normalizan a rectos antes de buscar ("I’m", "don’t").
 """
 
 from __future__ import annotations
@@ -50,7 +52,8 @@ ING_RASGO = {"outgoing", "boring", "caring", "loving", "easygoing", "demanding",
              "forgiving", "trusting", "accommodating", "giving", "willing", "daring", "charming", "annoying",
              "overbearing", "domineering", "calculating", "uncaring", "unforgiving", "outspoken"}
 
-_PARTIR = re.compile(r"(?<=[.!?;])\s+|\s*(?:&gt;|\*\*|•|\|)\s*")
+_PARTIR = re.compile(r"(?<=[.!?;])\s+|\s*(?:\*\*|•|\|)\s*")
+_CITA = re.compile(r"&gt;|(?:^|\s)>")     # marca de cita de Reddit (el dataset la guarda como "&gt;")
 _NEGACION = re.compile(r"\b(?:not|never|rarely|seldom|hardly|barely|no longer|isn't|don't|doesn't|can't|cannot|won't|n't)\b|n't\b")
 _HIPOTESIS = re.compile(r"^(?:if|when|once|unless|maybe|perhaps)\b|\bi wish i\b|\bi'd\b|\bi would be\b|\bi could be\b|\bi might be\b")
 _CITA_OTRO = re.compile(r"\b(?:he|she|they|you|my \w+)\s+(?:said|says|told|tells|thinks|thought)\b")
@@ -59,8 +62,18 @@ _CUALQUIERA = re.compile("|".join(f"(?P<{k}>{v})" for k, v in PATRONES.items()))
 MIN_PALABRAS, MAX_PALABRAS = 2, 40
 
 
+def _trozos(texto: str):
+    """Frases del post sin las citas de otros: tras cada "&gt;" se descarta la primera frase, que es la citada.
+    Como el dataset no tiene saltos de línea, no se sabe dónde acaba la cita: se asume que en el primer . ! ? ;"""
+    partes = _CITA.split(texto)
+    yield from _PARTIR.split(partes[0])
+    for p in partes[1:]:
+        yield from _PARTIR.split(p)[1:]
+
+
 def _frases_de_post(texto: str):
-    for f in _PARTIR.split(texto):
+    texto = texto.replace("’", "'").replace("‘", "'")     # apóstrofo curvo → recto ("don’t" → "don't")
+    for f in _trozos(texto):
         f = f.strip(" \t\"'()[]*-_~")
         if not f:
             continue
@@ -74,8 +87,8 @@ def _frases_de_post(texto: str):
         if patron == "soy":
             if _SOY_NO_RASGO.search(f[m.start():m.start() + 40]):
                 continue
-            siguiente = f[m.end():].split()[:1]
-            if siguiente and siguiente[0].endswith("ing") and siguiente[0] not in ING_RASGO:
+            siguiente = re.sub(r"[^\w']", "", (f[m.end():].split() or [""])[0])     # sin puntuación ("studying.")
+            if siguiente.endswith("ing") and siguiente not in ING_RASGO:
                 continue
         if _HIPOTESIS.search(f) or _CITA_OTRO.search(f[:m.start()]):
             continue
