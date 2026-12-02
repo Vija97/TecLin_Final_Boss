@@ -17,7 +17,8 @@ Reglas (todo en minúsculas):
   - frases muy cortas o muy largas.
 - `negada` = la expresión va negada ("i'm not shy", "i never go out", "i rarely talk"). Las frases sobre otra persona
   ("my wife is shy") no entran porque exigimos sujeto "i"; si la frase cita a otro antes ("he said i'm …") se descarta.
-- Citas de Reddit (`&gt; texto`): se descarta la frase citada (la primera tras `&gt;`), porque es de otro usuario.
+- Citas de Reddit (`&gt; texto`): se descarta la primera frase tras `&gt;`, que es la citada. Sin saltos de línea no se sabe
+  dónde termina una cita larga: si ocupa varias frases, las siguientes pueden quedar atribuidas al autor.
 - Los apóstrofos curvos (`’`) se normalizan a rectos antes de buscar ("I’m", "don’t").
 """
 
