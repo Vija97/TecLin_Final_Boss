@@ -57,10 +57,59 @@ y pasan al notebook final. Cada sección enlaza al notebook donde están las cif
 - Comparar el error por tramos de volumen y medir el coste de limitar o muestrear posts por usuario.
 - Dejar en prioridad baja la mezcla con la media según volumen. La prueba exploratoria del #20 no mejoró TF-IDF. Para los usuarios sin posts, usar la media del train de cada fold como referencia al evaluar alternativas, sin dar por hecho que mejora el modelo.
 
-## Relaciones entre el texto y los rasgos (#22)
+## Relaciones entre el texto y los rasgos (#22) · [notebook](notebooks/22_vija97_eda_relaciones.ipynb)
 
-_Pendiente (Vija97)._
+**Hallazgos**
+
+- **Tipos MBTI: la señal más fuerte del dataset.** El 23 % de train y el 20 % de test se autoidentifican
+  ("I'm an INFJ"), casi siempre con el mismo tipo. Con cualquier mención: 41 % de train y 34 % de test.
+- **Cada letra coincide con su rasgo, con diferencias enormes:** extraversión 72,5 (E) frente a 24,3 (I);
+  apertura (N/S), amabilidad (F/T) y responsabilidad (J/P) se separan 28-32 puntos. El sufijo -T/-A
+  (neuroticismo) solo aparece en 9 autoidentificaciones: demasiado pocas para concluir.
+- **Estimación sin trampa:** para los 290 usuarios de train que se autoidentifican, la media del grupo de su letra
+  da un RMSE de 25,3 en los 4 rasgos con letra, frente a 29,6 de la media y 27,4 de TF-IDF
+  (⚠️ esta última, con las predicciones de la PR #19, commit `c995684`; se actualizará cuando entre corregida).
+- **Puntuaciones Big Five escritas:** solo el 6-7 % de los usuarios escribe un número junto a un rasgo
+  y solo el 11 % coincide con la etiqueta. Las etiquetas no aparecen tal cual en el texto.
+- **Palabras asociadas:** débiles (≤ 0,16) pero con sentido psicológico (amabilidad ↔ love/thank frente a palabrotas;
+  apertura ↔ philosophy/arguments/artistic; responsabilidad ↔ job/office; extraversión ↔ we/our;
+  neuroticismo ↔ anxiety/sorry/terrified). Aparece jerga MBTI.
+- **Estilo:** débil (≤ 0,14) pero coherente: "we" con extraversión, "I" y emociones negativas con neuroticismo,
+  palabrotas en contra y emociones positivas a favor de la amabilidad.
+
+**Implicaciones para la estrategia**
+
+1. **Prioridad 1: variante MBTI.** Extraer el tipo (autoidentificación y quizá menciones repetidas) y sus 4 letras
+   como features, combinadas con el modelo de texto. El sufijo -T/-A, solo si hay suficientes casos.
+2. **La limpieza (#7) debe conservar las menciones MBTI.**
+3. **Features de estilo (#8):** débiles pero coherentes; suman poco y explican mucho (presentación).
+4. **Palabras asociadas:** TF-IDF ya las aprovecha, así que no justifican una variante aparte.
+5. **Prioridad baja:** extraer puntuaciones Big Five escritas.
 
 ## Decisión de estrategias (#23)
 
-_Pendiente: tabla estrategia · evidencia · ganancia esperada · coste · responsable · prioridad._
+> **Propuesta de Vija97, ajustada con los comentarios de IagoVarelaR (26 nov); pendiente de su aprobación en la PR.** Sale de las secciones #20, #21 (PR #27)
+> y #22. Las ganancias son estimaciones exploratorias sobre los mismos folds; la cifra buena será la de cada variante.
+
+**Punto de partida:** TF-IDF word+char 29,18 (validación cruzada) · media 30,41. La señal del texto es débil
+(correlación predicción-real 0,2-0,35) y los modelos actuales fallan en los mismos usuarios.
+
+| Prio | Estrategia | Evidencia | Ganancia esperada | Coste | Quién | Issue |
+|---|---|---|---|---|---|---|
+| **1** | **Variante MBTI:** extraer el tipo autoidentificado (y el más mencionado) y usar sus 4 letras como features junto al TF-IDF | #22: E/I +48 puntos; 20-23 % de usuarios; en ellos 29,6 → 25,3 | **Medida: 29,20 → 28,41 (−0,79)**, mejora en los 5 folds (PR #33) | Bajo (regex + Ridge, sin GPU) | Vija97 | #32 · hecho |
+| **2** | **Limpieza (#7):** quitar vacíos y `[deleted]`/`[removed]`, deduplicar dentro de cada usuario, URLs → `URL`, decodificar HTML y normalizar markdown, **conservar menciones MBTI** | #21 (impacto de cada regla) | **Medida en MBTI + TF-IDF: no mejora** (28,41 → 28,44-28,46, ruido; PR #34). No se aplica en TF-IDF; **se prueba en SBERT** | Bajo (ya en `src/limpieza.py`) | IagoVarelaR + Vija97 | #7 |
+| **2** | **SBERT con más texto:** primero una prueba de coste con 500 posts por usuario; después, comparar con los 50 de la #5 en los mismos folds (y probar ahí la limpieza) | #20: el error baja con el volumen; la #5 usó 50 posts | Media para SBERT | Medio (GPU) | IagoVarelaR | nueva |
+| **2** | **Elegir `alpha` sin trampa** (validación interna) en TF-IDF | Revisión de la #19 | Ninguna; cifra fiable | Bajo | Jesusrf21 | #4 / PR #19 |
+| **3** | **Features de estilo y léxicos (#8)** añadidas al modelo de texto | #22: señales ≤ 0,14 pero coherentes | Pequeña; mucho valor para explicar | Bajo (CPU) | Jesusrf21 | #8 |
+| **3** | **Combinar variantes (#11)** cuando haya MBTI y estilo | #20: errores actuales correlación 0,89 | Pequeña ahora; más con señales distintas | Bajo (CPU) | Jesusrf21 | #11 |
+| 4 | Fine-tuning de un Transformer (#10) | Señal de texto débil; caro | Incierta | Alto (GPU) | IagoVarelaR | #10: solo si sobra tiempo |
+| 4 | Cuestionarios + SBERT (#9) | Sin evidencia directa en el análisis | Incierta | Medio | Vija97 | #9: se sustituye por la variante MBTI |
+| — | LLM (#13) | — | Incierta | Alto | Vija97 | #13: opcional |
+
+**Descartadas (los datos ya dicen que no ayudan):** estirar o recalibrar las predicciones y mezclarlas con la media
+(#20); modelo conjunto de 5 salidas (#20: rasgos poco correlacionados); extraer puntuaciones Big Five escritas
+(#22: 6 % de usuarios y ruido); sufijo -T/-A como feature (#22: 9 usuarios); quitar idiomas o posibles bots (#21); quitar citas de otros usuarios
+(#34: el dataset no tiene saltos de línea, así que no se puede saber dónde termina una cita).
+
+**Orden de trabajo hasta el envío 2 (1 dic):** MBTI (hecho) y limpieza (medida); SBERT con más texto y `alpha` sin trampa
+en paralelo; después, estilo y combinación.
