@@ -1,0 +1,146 @@
+{
+  "_fuente": "Goldberg (1992), 100 marcadores unipolares (Psychological Assessment 4, 26-42). Lista escrita de memoria y contrastada con los mini-marcadores de Saucier (1994), que son un subconjunto; NO verificada contra la tabla original. Fijada antes de mirar etiquetas o resultados (issue #47).",
+  "_polos": "alto = el adjetivo indica puntuación alta en el rasgo del concurso; bajo = puntuación baja. Neuroticismo = factor IV de Goldberg (Estabilidad emocional) con los polos invertidos.",
+  "_coincidencia": "Formas exactas, en minúsculas, como palabra completa (regex \\b...\\b). Sin plurales, comparativos ni derivados (shyness, shyer, kindly no cuentan). 'kind' no cuenta si va seguido de 'of' (kind of = algo).",
+  "rasgos": {
+    "extraversion": {
+      "alto": [
+        "extraverted",
+        "talkative",
+        "assertive",
+        "verbal",
+        "energetic",
+        "bold",
+        "active",
+        "daring",
+        "vigorous",
+        "unrestrained"
+      ],
+      "bajo": [
+        "introverted",
+        "shy",
+        "quiet",
+        "reserved",
+        "untalkative",
+        "inhibited",
+        "withdrawn",
+        "timid",
+        "bashful",
+        "unadventurous"
+      ]
+    },
+    "agreeableness": {
+      "alto": [
+        "kind",
+        "cooperative",
+        "sympathetic",
+        "warm",
+        "trustful",
+        "considerate",
+        "pleasant",
+        "agreeable",
+        "helpful",
+        "generous"
+      ],
+      "bajo": [
+        "unkind",
+        "unsympathetic",
+        "distrustful",
+        "harsh",
+        "demanding",
+        "rude",
+        "selfish",
+        "uncooperative",
+        "uncharitable"
+      ]
+    },
+    "conscientiousness": {
+      "alto": [
+        "organized",
+        "systematic",
+        "thorough",
+        "practical",
+        "neat",
+        "efficient",
+        "careful",
+        "conscientious",
+        "prompt"
+      ],
+      "bajo": [
+        "disorganized",
+        "careless",
+        "unsystematic",
+        "inefficient",
+        "undependable",
+        "impractical",
+        "negligent",
+        "inconsistent",
+        "haphazard",
+        "sloppy",
+        "lazy"
+      ]
+    },
+    "neuroticism": {
+      "alto": [
+        "moody",
+        "anxious",
+        "insecure",
+        "fearful",
+        "nervous",
+        "envious",
+        "jealous",
+        "emotional",
+        "irritable",
+        "temperamental",
+        "touchy",
+        "fretful",
+        "self-pitying",
+        "unstable"
+      ],
+      "bajo": [
+        "unenvious",
+        "relaxed",
+        "unemotional",
+        "undemanding",
+        "imperturbable",
+        "unexcitable",
+        "calm"
+      ]
+    },
+    "openness": {
+      "alto": [
+        "intellectual",
+        "creative",
+        "complex",
+        "imaginative",
+        "philosophical",
+        "artistic",
+        "innovative",
+        "introspective"
+      ],
+      "bajo": [
+        "unintellectual",
+        "unimaginative",
+        "uncreative",
+        "simple",
+        "unsophisticated",
+        "shallow",
+        "unreflective",
+        "imperceptive",
+        "uninquisitive",
+        "unartistic",
+        "conventional"
+      ]
+    }
+  },
+  "_anadidos_por_la_issue": "lazy (conscientiousness bajo), calm (neuroticism bajo) y conventional (openness bajo) no son de Goldberg: se añadieron por ser ejemplos de la issue #47, decidido antes de ver ninguna etiqueta. 'curious' también se añadió por la issue, pero luego se quitó (ver _quitados).",
+  "_quitados": {
+    "_criterio": "Decidido con frecuencias y ejemplos de contexto en frases_yo.parquet, sin usar etiquetas. Con esto la lista queda CERRADA: no se prueban otras versiones tras ver resultados.",
+    "cold": "361 frases / 202 usuarios; casi siempre temperatura o 'cold war' ('i'm cold all the time').",
+    "deep": "390 / 218; casi nunca personalidad ('off the deep end', 'deep down', 'into it').",
+    "bright": "69 / 52; casi siempre luces o colores ('bright lights', 'bright green').",
+    "steady": "30 / 23; casi nunca personalidad ('steady income', 'steady drizzle', 'steady fwb').",
+    "curious": "2042 / 557, casi tanto como el resto de apertura junto; sobre todo 'I'm curious what/why/if...' (= me pregunto), no personalidad."
+  },
+  "_ruidosos_que_se_quedan": "warm (temperatura, 'warm up'), active (ejercicio físico, subreddits activos) y simple ('this is so simple', 'simple tastes') son ruidosos pero tienen bastantes usos de personalidad; se dejan y el notebook comenta el problema. quiet es casi siempre el sentido bueno."
+}
