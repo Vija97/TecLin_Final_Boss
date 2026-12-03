@@ -6,6 +6,7 @@
 - Cambios respecto al original:
   - Añadida la cabecera "Reglas de TecLin" al principio de `SKILL.md`.
   - Quitado `allowed-tools` del frontmatter (no concede permisos extra a los agentes).
+  - Quitada la sección final "Citing Scientific Agent Skills" (pedía añadir una cita y consultar arXiv por red).
   - No se copian `scripts/` (ejemplos con datos sintéticos que no hacen falta aquí).
 - Revisado: sin código que haga peticiones de red, ejecute comandos ocultos ni texto oculto.
   Solo aparece `push_to_hub` como documentación, prohibido por la cabecera.

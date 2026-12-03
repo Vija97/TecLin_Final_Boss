@@ -14,6 +14,18 @@ Leer antes [AGENTS.md](../../../AGENTS.md).
 1. **Estado limpio.** `git status --short --branch`. Si hay cambios sin commitear o una operación de git
    a medias (merge, rebase), parar y explicarlo.
 2. **Leer la Issue.** `gh issue view <n>`: título, responsable, hito, etiquetas, checklist y "Depende de".
+   - **Si no hay `gh`** (o `gh auth status` falla), el repositorio es público y se puede leer sin cuenta.
+     Con PowerShell (Windows):
+     ```powershell
+     Invoke-RestMethod https://api.github.com/repos/Vija97/TecLin_Final_Boss/issues/<n> |
+       Select-Object title, state, body, @{n="assignees";e={$_.assignees.login}}, @{n="milestone";e={$_.milestone.title}}, @{n="labels";e={$_.labels.name}}
+     ```
+     Con `curl` (macOS, Linux o Git Bash): `curl -s https://api.github.com/repos/Vija97/TecLin_Final_Boss/issues/<n>`
+     y leer `title`, `state`, `assignees[].login`, `milestone.title`, `labels[].name` y `body`.
+     Para las Issues de "Depende de", lo mismo con su número. Sin cuenta, GitHub permite unas 60 consultas por hora.
+   - Si tampoco hay red, pedir a la persona que pegue el texto de la Issue
+     (`https://github.com/Vija97/TecLin_Final_Boss/issues/<n>`) y recomendarle instalar `gh`
+     (`winget install GitHub.cli` o `brew install gh`, después `gh auth login`).
    - Si no existe o está cerrada, parar.
    - Si la persona no es la responsable, avisar antes de seguir (puede ser intencionado).
    - Si tiene la etiqueta `gpu` y la persona no tiene GPU (ver tabla "Equipo" de `AGENTS.md`), avisar.
