@@ -16,7 +16,9 @@ y pasan al notebook final. Cada sección enlaza al notebook donde están las cif
   hacia abajo (37-43); neuroticismo repartido. Ninguna es uniforme.
 - **Rasgos poco relacionados entre sí:** como mucho ±0,26 (neuroticismo frente a responsabilidad y extraversión).
 - **Etiquetas vacías:** 35 usuarios, casi siempre un solo rasgo (la mitad de apertura), sin patrón.
-- **Referencia:** predecir la media da 30,38; un 50 fijo empeora 1,6 puntos.
+- **Referencia:** predecir la media da 30,38 si se calcula con todo train y se mide sobre esos mismos usuarios (mínimo teórico).
+  Con la validación cruzada común (media del train de cada fold, medida en su fold de validación) da **30,41**: esa es la cifra
+  comparable con las variantes y la que se usa en `EXPERIMENTOS.md` y en el notebook final. Un 50 fijo empeora 1,6 puntos.
 - **Las variantes base captan poca señal:** la correlación entre predicción y valor real es de 0,21 a 0,35 (TF-IDF).
   Las predicciones son "tímidas" (±8 frente a ±30), pero es lo óptimo con tan poca señal: recalibrar
   (pendiente ≈ 0,99, ajustada fuera de cada fold) o mezclar con la media del train de cada fold según el volumen
